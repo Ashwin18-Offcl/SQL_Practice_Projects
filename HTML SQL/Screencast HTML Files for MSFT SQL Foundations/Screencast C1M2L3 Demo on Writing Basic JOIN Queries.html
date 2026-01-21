@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C1M2L3 - Screencast Module 2, Lesson 3</title>
+</head>
+<body>
+    <h1>Screencast Module 2, Lesson 3: Demo on Writing Basic JOIN Queries</h1>
+
+    <p>[BEGIN SCRIPT]</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: VS Code is open and connected to the Chinook database.]</p>
+    </div>
+    <p>In this video, we'll learn how to write SQL queries that combine data from multiple tables using joins. Joins allow us to create richer, more meaningful results by connecting related information across our database. Let's dive in and see how these queries work in practice. If you would like to follow along, make sure you have VS Code open and are connected to the Chinook database using SQL Server. We'll be filtering records from the customer and invoice tables.</p>
+
+    <p>First, we'll start with a simple interjoin, or join. Interjoins return only matching records between tables. Using an interjoin will retrieve the invoice IDs from each customer. Here's our pseudocode and query.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve the invoice IDs from each customer
+SELECT 
+    Customer.CustomerId,
+    Customer.LastName,
+    Invoice.InvoiceId
+FROM Customer 
+JOIN Invoice ON Customer.State = Invoice.BillingState;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>In the query, we select the customer table and create a join on the invoice table where the state column from the customer table matches the billing state column from the invoice table. In the join clause, we reference the table we're joining and then define the matching condition with the on keyword. If the data in these two columns don't match, you'll get an error. To select columns from both tables, we use the dot notation to specify which table each column comes from. For example, customer.customerID and customer.lastname are the columns from the customer table, and invoice.invoiceID will get the invoice ID from the invoice table. As a best practice, we use the dot notation when querying multiple tables, especially if they share common names like customerID. The dot notation avoids confusion and makes your SQL queries easier to read. Let's run this query.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows 308 rows of data with no NULL values.]</p>
+    </div>
+    <p>When we scroll through the results, we should not see any records that contain null values. When I scroll to the end of the results table, I notice that there are 308 rows from this query.</p>
+
+    <p>To demonstrate a left join, we'll type the word left before our join clause.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve the invoice IDs from each customer
+SELECT 
+    Customer.CustomerId,
+    Customer.LastName,
+    Invoice.InvoiceId
+FROM Customer 
+LEFT JOIN Invoice ON Customer.State = Invoice.BillingState;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>Now I'll rerun the query.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows 337 rows of data with NULL values from the Invoice table.]</p>
+    </div>
+    <p>The results of a left join will contain all the rows or records from the left table, the customer table, and only the matching records from the right table, the invoice table. If no matching records exist in the invoice table, the data in the invoice ID column will be empty or null. If I scroll to the end of the results, I see that after executing the left join, records 309 to 337 contain null values in the invoice ID column. Compared to the inner join, the left join yields more records showing all the customer records rather than just the matching records we used in an inner join.</p>
+
+    <p>In this video, we explored using joins to combine data from multiple tables in the Chinook database. We began with an inner join to return only the records where the Customer.State column matched the Invoice.BillingState column, resulting in 308 matched rows. Then, we wrote a left join, which returned all customers, including those without matching invoice IDs, as a result of the null values in the invoice ID column. We also emphasized using dot notation to clarify and avoid ambiguity when working across multiple tables. Now it's your turn to practice. The best way to get comfortable with joins is by experimenting with different combinations and observing the results.</p>
+
+    <p>[END SCRIPT]</p>
+</body>
+</html>

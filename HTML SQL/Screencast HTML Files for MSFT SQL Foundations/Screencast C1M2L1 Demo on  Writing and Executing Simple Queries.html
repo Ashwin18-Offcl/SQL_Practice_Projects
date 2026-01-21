@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screencast Module 2, Lesson 1</title>
+</head>
+<body>
+    <h1>Screencast Module 2, Lesson 1: Demo on Writing and Executing Simple Queries</h1>
+
+    <p>[BEGIN SCRIPT]</p>
+
+    <p>Today, we'll write and execute simple queries against the Chinook database using some of the most common SQL clauses. Remember to think of SQL as a conversation with your data. In this video, I'll show you how to construct SQL queries to extract data from the Chinook database using the following four clauses. The SELECT clause, the FROM clause, the WHERE clause, and the ORDER BY clause. Let's get started.</p>
+
+    <p>In VS Code, we're going to connect to the Chinook database using SQL Server to begin to retrieve data using SQL queries. First, let's connect to the Chinook database. Using a right-click with your mouse or tapping two fingers on the touchpad, select New Query. Let's start with a simple task. Let's retrieve all the data from the employee table.</p>
+
+    <div>[BEGIN CODE CELL]</div>
+    <pre>
+-- Get all the data from the Employee table.
+SELECT *
+FROM Employee;
+    </pre>
+    <div>[END CODE CELL]</div>
+
+    <p>Here's the pseudocode. Get all the data from the employee table and the SQL statement. Select asterisk or star from employee followed by a semicolon. There are two things I'd like to point out. First, SQL is a forgiving language, which means it is not a requirement that you use uppercase or title case for all your clauses and keywords. Using lowercase works just as well. Second, the SELECT star or asterisk from a table is the quickest way to view all the data from a table. That is, you get all the rows and all the columns from a table. Let's run this query to get all the data from the employee table. We click the Execute Query button and in the query results, we see we have all the columns if we scroll across and eight rows of data.</p>
+
+    <div>
+    <p>[VISUAL DESCRIPTION: The VS Code results window is populated by all of the data in the employee table.]</p>
+    </div>
+
+    <p>One more thing I'd like to point out is that the comments or pseudocode defined by the double hyphen are not recognized as executable code. If you don't use the double hyphen before a comment or pseudocode, you'll get an error when you run the code. Let me demonstrate this. We're going to delete the double hyphen in front of get all the data from the employee table and we're going to run the code again.</p>
+
+    <div>
+    <p>[VISUAL DESCRIPTION: The data from the employee table disappears and is replaced by an error message.]</p>
+    </div>
+
+    <p>In the query results output, you'll notice it says incorrect syntax near the keyword all. This means that SQL does not recognize the keyword all. Let's add that double hyphen back.</p>
+
+    <div>
+    <p>[VISUAL DESCRIPTION: The VS Code results window is populated by all of the data in the employee table.]</p>
+    </div>
+
+    <p>Let's refine our previous query to get only the data from the first name, last name, title and city columns. Here's our pseudocode with the basic select statement that we had before. Let's remove the star or asterisk and add the columns we want. We'll delete the star and begin to type first name. If you notice, you'll get suggestions. If you just hit enter, you'll get an autofill of the first name or the column you want. The same with the last name, title and city.</p>
+
+    <div>[BEGIN CODE CELL]</div>
+    <pre>
+-- Get the first and last names,
+-- the title and city of all the empployees.
+SELECT FirstName, LastName, Title, City
+FROM Employee;
+    </pre>
+    <div>[END CODE CELL]</div>
+
+    <p>We'll run this query and we get only the data from the first name, last name, title and city columns. We want to filter all this data and only get the first and last names and titles from the people in Calgary. Here's our pseudocode in line one in our previous select query. We're going to edit the select query. We're going to delete the semicolon and on the next line we'll type where the city is equal to the text Calgary followed by a semicolon.</p>
+
+    <div>[BEGIN CODE CELL]</div>
+    <pre>
+-- Get the first and last names, the title and city
+-- of all the empployees that live in Calgary.
+SELECT FirstName, LastName, Title, City
+FROM Employee
+WHERE City = 'Calgary';
+    </pre>
+    <div>[END CODE CELL]</div>
+
+    <p>Let's run this query. In the query results, we see that we get all the people who live in Calgary. In this code, we are matching all the records where the city column contains the text Calgary. If you misspell Calgary, you won't return any data.</p>
+
+    <p>If you want to sort the employees by specific column, we can use the order by clause followed by the specific column in which to sort. Let's sort the previous results for all the people from Calgary by last name. Here's our pseudocode and our previous query. We'll remove the semicolon and on the next line we'll type order by and we'll say last name followed by the keyword A-S-C in a semicolon. A-S-C is short for ascending.</p>
+
+    <div>[BEGIN CODE CELL]</div>
+    <pre>
+-- Get the first and last names, the title and city of all the empployees
+-- in Calgary, and sort the results by last name in ascending order.
+SELECT FirstName, LastName, Title, City
+FROM Employee
+WHERE City = 'Calgary'
+ORDER BY LastName ASC;
+    </pre>
+    <div>[END CODE CELL]</div>
+
+    <p>Let's run this query. The results are ordered alphabetically from A to Z, Edwards to Peacock. If you want to order the names in descending order from Z to A, we can use the keyword D-E-S-C for descending.</p>
+
+    <div>[BEGIN CODE CELL]</div>
+    <pre>
+-- Get the first and last names, the title and city of all the empployees
+-- in Calgary, and sort the results by last name in descending order.
+SELECT FirstName, LastName, Title, City
+FROM Employee
+WHERE City = 'Calgary'
+ORDER BY LastName DESC;
+    </pre>
+    <div>[END CODE CELL]</div>
+
+    <p>We run this query. We get reverse order of the last names from Peacock to Edwards.</p>
+
+    <p>When writing queries, it is common to encounter errors like I demonstrated with uncommented pseudocode. These errors can halt execution, but don't panic. SQL follows a structured format and error messages like the one you saw often explain what's wrong. Always double check your spelling and clause order and make sure your SQL statements end with a semicolon.</p>
+
+    <p>Now that you know how to retrieve data, can you picture a marketing analyst gathering a list of top 10 customers with the total purchases over a certain dollar amount using SQL? Well, you'll be doing that later in this course. You'll use SQL queries to retrieve specific data from various tables, arrange the data logically, and execute transactions.</p>
+
+    <p>Great work on navigating through the basics of SQL queries. Keep experimenting, and don't forget practice is your path to proficiency. Dive into the following activities and discussions to explore more and connect the dots to real-world challenges.</p>
+
+    <p>[END SCRIPT]</p>
+</body>
+</html>

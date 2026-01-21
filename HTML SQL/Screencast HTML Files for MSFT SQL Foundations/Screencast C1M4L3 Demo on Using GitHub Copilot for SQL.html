@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screencast Module 4, Lesson 3: Demo on Using GitHub Copilot for SQL</title>
+</head>
+
+<body>
+    <h1>Screencast Module 4, Lesson 3: Demo on Using GitHub Copilot for SQL</h1>
+
+    <p>[BEGIN SCRIPT]</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: VS Code is open and connected to the Chinook database.]</p>
+    </div>
+    <p>In this video, we'll show you how to use GitHub Copilot for SQL. Think of Copilot as your AI assistant providing code in your SQL journey, helping you easily navigate complex data queries. We'll explore how this AI tool can enhance your SQL workflow, from writing queries to optimizing performance. Let's begin.</p>
+
+    <p>First, launch VS Code. Then log into your GitHub account. And then connect to the Chinook database, creating a new query.</p>
+
+    <p>In the query editor, you should be able to see GitHub Copilot prompt you to do something. Or you can begin typing to dismiss the prompt.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: In the query window it reads ‘Press Ctrl I to ask Copilot to do something. Start typing to dismiss.’]</p>
+    </div>
+    <p>Let's engage Copilot with a simple query. Let's get all the data from the employee table. I'm going to type select star from. Right away, Copilot is suggesting the employee table, as well as some other code. Let's select the employee table.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+SELECT * FROM Employee;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>At first, Copilot might not suggest much. But as you write more queries and include table or column names, it picks up on context and starts offering more relevant SQL suggestions. Let's refine our query to add a WHERE clause on the next line. I'm going to type WHERE hire date. Copilot is suggesting the between operator in the WHERE clause and some dates.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: SQL code snippet in a text editor. It reads "SELECT * FROM Employee WHERE HireDate BETWEEN '2020-01-01' AND '2020-12-31'". The word "HireDate" is underlined in red. There is a suggestion for code completion displayed at the bottom.]</p>
+    </div>
+    <p>Let's press the Tab key to complete the code. If you don't want Copilot's suggestion, you can press the Escape key and clear it. Next, let's add an ORDER BY clause to sort our results to see the most recent hires. On the next line, type ORDER BY. And you can see that Copilot is suggesting a hire date in descending order. Press the Tab key to complete the suggestion and add a semicolon.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+SELECT * FROM Employee
+WHERE HireDate BETWEEN '2020-01-01' AND '2020-12-31'
+ORDER BY HireDate DESC;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>Let's run the query. There are no results from running this query. This is because the dates Copilot has chosen don't match the data in the Hire Date column. I have added the dates to provide the year, the month, the day, hour, minutes, seconds, and microseconds.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+SELECT * FROM Employee
+WHERE HireDate BETWEEN '2002-08-14 00:00:00.000' AND '2004-01-02 00:00:00.000'
+ORDER BY HireDate DESC;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>This is the proper format for the data in the Hire Date column. Now let's run the query.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code show several rows of data.]</p>
+    </div>
+    <p>I've just demonstrated an important point. While GitHub Copilot can assist you with syntax and structure, it doesn't always understand the specific data types or contents of your tables. That's why your knowledge of the database schema, especially column names and data types, is essential. Copilot can make smart suggestions, but it's your job to guide it with context and verify its output.</p>
+
+    <p>Now let's look at optimizing a more complex query involving multiple tables. Suppose we are interested in retrieving all the album titles for an artist. We'll begin with the following query. Select al.title from album as al. And on the next line, we're going to type a JOIN clause. We type the JOIN clause, Copilot is suggesting to join the album table with the artist table on the Artist ID column. Press the TAB key to complete the query. Let's filter our query with the WHERE clause. On the next line, type WHERE, and Copilot is suggesting the name of the artist as The Beatles. Press the TAB key to complete the query. The Beatles aren't in the database. Let's remove the Beatles and type another artist, how about Queen. Add the semicolon and run the query.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+SELECT al.Title
+FROM Album al
+JOIN Artist ar ON al.ArtistId = ar.ArtistId
+WHERE ar.Name = 'Queen';
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>This results in three albums from Queen.</p>
+
+    <p>Copilot can even prompt restructuring, making deeply nested queries clearer and simpler. Let's look at an example of how this can be done. Say you want to retrieve all the customers and their invoices, only if the invoice total is greater than the average invoice total of US customers. Here's a query that will do that.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve customers and their invoices only if the invoice total is 
+-- greater than the average invoice total of U.S. customers.
+SELECT c.FirstName, c.LastName, c.Email, inv.Total
+FROM Customer c
+JOIN Invoice inv ON c.CustomerId = inv.CustomerId
+WHERE inv.Total > (
+    SELECT AVG(Total)
+    FROM Invoice
+    WHERE CustomerId IN (
+        SELECT CustomerId
+        FROM Customer
+        WHERE Country = 'USA'
+    )
+)
+ORDER BY inv.Total DESC;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>In this query, we have a SELECT statement with the WHERE clause. In the first WHERE clause, there is a second SELECT statement and then a second WHERE clause. In the second WHERE clause, there is a third SELECT statement and a third WHERE clause. This is a deeply nested query. The code can be simplified with some refactoring, especially on the second SELECT statement. But first, let's run the query to see what the data looks like.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows several rows of data with columns First Name, Last Name, Email, and Total.]</p>
+    </div>
+    <p>Now let's ask Copilot to refactor the query. First we're going to select all the code that we want to have refactored. This is going to be the second SELECT statement. And I'm going to press CTRL-I. In the Copilot prompt, I'm going to type REVISE THIS QUERY TO USE JOINS AND ALIASES. And then I'm going to press the Enter key and let Copilot edit the code. If you like the suggestions, click Accept. If you don't, click Discard. Or you can refine the prompt. Copilot made some changes to our query. It used an alias for the INVOICE table in the second SELECT statement as INV2. It also gave an alias of C2 for the CUSTOMER table in the second SELECT statement. Then it joined the CUSTOMER table with the INVOICE table on the CUSTOMER ID column. Let's accept the changes.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve customers and their invoices only if the invoice total is 
+-- greater than the average invoice total of U.S. customers.
+SELECT c.FirstName, c.LastName, c.Email, inv.Total
+FROM Customer c
+JOIN Invoice inv ON c.CustomerId = inv.CustomerId
+WHERE inv.Total > (
+    SELECT AVG(i.Total) AS AvgTotal
+    FROM Invoice i
+    JOIN Customer cu ON i.CustomerId = cu.CustomerId
+    WHERE cu.Country = 'USA'
+)
+ORDER BY inv.Total DESC;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>And now let's run our query. These are the same results as before. Now our code is cleaner and more readable thanks to Copilot.</p>
+
+    <p>Finally, you can get Copilot to generate code if you give it a prompt or pseudocode. We are going to give Copilot instructions to build our code. Here's the code we want Copilot to generate.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+SELECT
+    t.Name AS TrackName,
+    al.title AS AlbumTitle,
+    t.Composer
+FROM Track t
+JOIN Album al ON t.AlbumID = al.AlbumID;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>Let's run this query to see the results.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows several rows of data with columns Track Name, Album Title, and Composer.]</p>
+    </div>
+    <p>We are going to retrieve the track name and album title and the composer by joining the TRACK table on the ALBUM table with the ALBUM ID column. Let's open another tab or new query.</p>
+
+    <div>
+        <p>[ACTION: Click on Chinook database in the Connections window and start new query.]</p>
+    </div>
+    <p>Then select CTRL-I to bring up the Copilot prompt.</p>
+
+    <div>
+        <p>[Action: Click Ctrl I to open the Copilot prompt window.]</p>
+    </div>
+    <p>In the Copilot prompt, I type using the Chinook database tables, write a query to retrieve the track's name, album title, and composer's name using aliases for clarity. Let's press the Enter key and wait for Copilot to generate the code.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+SELECT
+    t.Name AS TrackName,
+    al.title AS AlbumTitle,
+    t.Composer AS ComposerName
+FROM Track t
+JOIN Album al ON t.AlbumID = a.AlbumID;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>Let's accept this code. This code looks correct, so let's run the query. The results are the same as before.</p>
+
+    <p>When evaluating Copilot's recommendations, please remember that Copilot offers tremendous time-saving benefits. Always evaluate its recommendations in the context of your specific database needs. Combining AI's precision with SQL expertise results in the best outcomes. To wrap up, Copilot isn't just a tool. It's a powerful coding companion that can help you write, refine, and optimize SQL queries with greater speed and confidence. In this session, you saw how Copilot can assist you with everything from simple data retrieval to complex filtering and subqueries, and code generation, offering intelligent suggestions every step of the way. But remember, Copilot accelerates your workflow. It doesn't replace your expertise. Your understanding of SQL logic, table relationships, and performance considerations is what turns AI-generated suggestions into effective, reliable solutions. So keep exploring. Let Copilot guide you and inspire you.</p>
+
+    <p>[END SCRIPT]</p>
+</body>
+
+</html>

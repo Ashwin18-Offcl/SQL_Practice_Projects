@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screencast Module 3, Lesson 2: Demo on Using Aliases in Queries</title>
+</head>
+<body>
+    <h1>Screencast Module 3, Lesson 2: Demo on Using Aliases in Queries</h1>
+
+    <p>[BEGIN SCRIPT]</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Coursera lab environment is open in Docker window showing different applications.]</p>
+    </div>
+    <p>In this video, we'll explore SQL aliases. SQL aliases let you assign temporary names to columns or tables, making your queries easier to read and work with, especially when using functions or joins. Let's see how using aliases can transform complex SQL statements into more precise, easier-to-read code. If you'd like to follow along, ensure you have VS Code open and are connected to the Chinook database using SQL Server.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: VS Code is open and connected to the Chinook database.]</p>
+    </div>
+    <p>Do you recall when we calculated the total sales per customer ID rounded to two decimal places using the following query?</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Sum the total column and round the sum to two decimal places, and group the results by customer ID.
+SELECT CustomerId, ROUND(SUM(Total), 2) 
+FROM Invoice
+GROUP BY CustomerId;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>After we ran this query, there wasn't a column header for the aggregation on the total column.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows several rows of data with Customer ID numbers and corresponding invoice totals rounded to two decimal places. The header of the summed column of invoice totals read ‘(No column name)’.]</p>
+    </div>
+    <p>To add a column header, we can assign our aggregation function a temporary name, as TotalSales.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Sum the total column and round the sum to two decimal places, and group the results by customer ID.
+SELECT CustomerId, ROUND(SUM(Total), 2) AS 'Total Sales'
+FROM Invoice
+GROUP BY CustomerId;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>It is a best practice to include the as keyword for better readability, but it's optional, and it won't affect the execution of your query if it is not included. When we rerun this query, our aggregation on the total column has a clearly defined header, making our results easier to read.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows several rows of data with Customer ID numbers and corresponding invoice totals rounded to two decimal places. The header of the summed column of invoice totals read ‘Total Sales’.]</p>
+    </div>
+    <p>We can also use aliases to assign temporary names to database tables. Do you recall when we retrieved the invoice IDs from each customer by joining the customer and invoice tables? Here's a code for your reference.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve the invoice IDs from each customer
+SELECT 
+    Customer.CustomerId,
+    Customer.LastName,
+    Invoice.InvoiceId
+FROM Customer 
+JOIN Invoice ON Customer.State = Invoice.BillingState;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>In this query, we can use aliases on the table names to make it easier to refer to the customer and invoice tables and make the query more straightforward to read. We have modified the query so that the customer table is given the lowercase letter C, and the invoice table is given the alias of lowercase i, showing how aliases condense the query space and prevent repetition. And, with the table aliases, the dot notation is easier to write and read. For example, for our column names, we now have C.CustomerID and C.LastName and I.InvoiceID.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve the invoice IDs from each customer
+SELECT 
+    c.CustomerId,
+    c.LastName,
+    i.InvoiceId
+FROM Customer AS c
+JOIN Invoice AS i ON c.State = i.BillingState;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>Now let's apply using aliases in a real-world scenario. You are asked to present all the musical artists and their albums for a report. Here's the query that you would use to get that information.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve all the artist names and their albums.
+SELECT a.Name, al.Title
+FROM Artist a
+JOIN Album al ON a.ArtistId = al.ArtistId;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>In this query, we use aliases for the artists and album tables and join those tables on a column, the artist's ID. When we run the query, we get the desired information, but each column doesn't have a descriptive title. We just have name and title as the column names. Let's modify the query to add aliases for the artist's name and the album title.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve all the artist names and their albums.
+SELECT a.Name AS 'Artist Name', al.Title AS 'Album Title' 
+FROM Artist a
+JOIN Album al ON a.ArtistId = al.ArtistId;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>We've modified our query by adding the alias artistName for A.Name and albumTitle for AL.Title. This allows us to reference columns more efficiently, and it illustrates how aliases tailor the query for more precise narratives and presentations when supporting decision-making processes. Now, when we run the query, we have clearly defined column labels for each column.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows several rows of data under two columns which are titled, ‘Artist Name,’ and ‘Album Title’.]</p>
+    </div>
+    <p>When using aliases, always remember, alias names are temporary and only exist during the execution of your query. Ensure aliases are descriptive enough to convey meaning, but concise enough to maintain readability. Also, avoid special characters when naming aliases to prevent errors. Aliases are a simple yet powerful way to enhance your SQL queries, bridging the gap between complex code and straightforward insight delivery. Experiment with creating aliases in your queries as you work with multiple table setups, like when using joins, or aim for polished professional query outputs for column names. Clarity in your code is clarity in your results.</p>
+
+    <p>[END SCRIPT]</p>
+</body>
+</html>

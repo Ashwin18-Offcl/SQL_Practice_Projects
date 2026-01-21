@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screencast Module 2, Lesson 1</title>
+</head>
+
+<body>
+    <h1>Screencast Module 2, Lesson 1: Using the WHERE Clause in SQL Queries</h1>
+
+    <p>[BEGIN SCRIPT]</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Title slide]</p>
+    </div>
+    <p>In this video, we'll dive deeper into using the WHERE clause in SQL queries. Remember, think of the WHERE clause as your data filter, your powerful tool for sifting through vast amounts of data and pulling out exactly what you need. Let's explore how this works in a real-world context using the Chinook database.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: VS Code is open and connected to the Chinook database.]</p>
+    </div>
+    <p>Before we dive into writing queries, make sure that you have VS Code open and are connected to the Chinook database using SQL Server. We will be filtering records from the Customer and Invoice tables. Let's start out with a simple query that uses the WHERE clause. Suppose you want to retrieve records of the first and last names of all the customers located in Paris. Here's our pseudocode and query.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve all the first and last names of all the customers located in Paris. 
+SELECT FirstName, LastName
+FROM Customer
+WHERE City = 'Paris';
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>When we run this query, we get two individuals located in Paris.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows two rows of data.]</p>
+    </div>
+    <p>What if you wanted to get only the last names that start with the letter B from the Customer table? SQL has an operator that can help you do that. It's called the LIKE operator, which searches for a specific text pattern in a column and returns that pattern if it is found. Let's see this in action. We'll edit the WHERE clause by deleting everything up to the WHERE clause itself. We select the last name column, add the LIKE operator, open and close single quotes, a capital B, and a percent sign, and don't forget to add the semicolon.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve the first and last names of all the customers whose last names begin with a "B".
+SELECT FirstName, LastName
+FROM Customer
+WHERE LastName LIKE 'B%'; 
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>When we run this query, we get four individuals with the last name that begins with the letter B. Brooks, Barnett, Brown, and Bernard.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows four rows of data.]</p>
+    </div>
+    <p>If we wanted to find customers whose last names end with a specific text, we can use a percent sign before the text. For instance, let's find the last names that end in S-O-N. We'll edit the WHERE clause by deleting the capital B, then we'll add after the percent sign S-O-N.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve the first and last names of all the customers whose last names end with a "son".
+SELECT FirstName, LastName, City
+FROM Customer
+WHERE LastName LIKE '%son'; 
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>Then we run this query, we get two individuals with the last name that end in S-O-N, Peterson and Johansson.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows two rows of data.]</p>
+    </div>
+    <p>SQL has operators that allow you to filter data based on specific conditions or comparisons. To filter data for specific values, ranges, or patterns, we can use the following comparison operators.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: A list of comparison operators and their meanings: Equal to, Not equal to, Less than, Less than or equal to, Greater than, Greater than or equal to, and BETWEEN.]</p>
+    </div>
+    <p>Let's see how these comparison operators work. Suppose you are interested in retrieving all the invoices over $5. This is where comparison operators come into play. Here's our pseudocode and the query.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve the invoice ID where the total is greater than $5.
+SELECT InvoiceId, Total
+FROM Invoice
+WHERE Total > 5;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>In this query, we are retrieving the invoice ID column and the total column from the invoice table where the total is greater than $5. When we run this query, all the invoice IDs are greater than $5.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows all rows of data with the column ‘Total’ containing dollar amounts greater than $5]</p>
+    </div>
+    <p>Comparison operators, like the greater than sign, help specify exact conditions. We can also use logical operators to filter data based on multiple criteria. The logical operators are AND, OR, NOT, and LIKE, and each are used for specific conditions.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Image showing a list of logical operators with descriptions: AND means all conditions must be true; OR means at least one condition must be true; NOT means the condition must be false; LIKE % finds any number of characters; LIKE _ finds a single character.]</p>
+    </div>
+    <p>Let's see how these work using SQL. For instance, if you want to find customers in Paris or Berlin, you would use the OR operator. Here's our pseudocode. Now let's add our query.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve the first and last names of customers that are located in Paris or Berlin.
+SELECT FirstName, LastName, City
+FROM Customer
+WHERE City = 'Paris' OR City = 'Berlin';
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>In this query, the OR operator filters the customer table to select rows where the individuals are in Paris or Berlin. When we execute this query, we get four individuals, two from Berlin and two from Paris.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows four rows of data.]</p>
+    </div>
+    <p>When using the AND or OR operators, make sure each condition is complete, including the column name, the operator, and the value. For even more precise filtering, we can combine comparison and logical operators. Say we want to find all the invoices for customers in Paris that are over $10. Here's our pseudocode. Now let's add the query.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve the customer ID for individuals in Paris with invoice totals greater than $10.
+SELECT CustomerId, BillingCity, Total
+FROM Invoice
+WHERE Total > 10 AND BillingCity = 'Paris';
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>Our query is going to extract data where the total in the invoice table is greater than $10 and the billing city is Paris. When we run this query, all the customer IDs have a total greater than $10.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows four rows of data with the column ‘Total’ containing dollar amounts greater than $10 and the column Billing City containing ‘Paris’.]</p>
+    </div>
+    <p>We can also get invoices that are between $2 amounts. To do this, we can use the greater than sign for the smaller dollar amount and the less than sign for the larger dollar amount and an AND operator in between them. Let's get the totals between $1.98 and $3.96 and then sort the invoice totals from smallest to largest. Here's our query.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve the Invoice ID for invoice totals between $1.98 and $3.98.
+SELECT InvoiceId, Total
+FROM Invoice
+WHERE Total > 1.98 AND Total < 3.98
+ORDER BY Total ASC;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>Let's run this query and you'll see all the invoice IDs are either greater than $1.98 or less than $3.96.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows five rows of data with the column ‘Total’ containing dollar amounts of $1.99 each.]</p>
+    </div>
+    <p>To get invoice totals that are equal to or greater than $1.98 and equal to or less than $3.96, we can use either of these two WHERE clauses.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve the Invoice ID and invoice totals between $1.98 and $3.96. 
+SELECT InvoiceId, Total
+FROM Invoice
+WHERE Total >= 1.98 AND Total <= 3.96;
+
+
+-- Retrieve the Invoice ID and invoice totals between $1.98 and $3.96.
+SELECT InvoiceId, Total
+FROM Invoice
+WHERE Total BETWEEN 1.98 AND 3.96;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>If you run either query, you will get the same results.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows several rows of data with the column ‘Total’ containing dollar amounts equal to or more than $1.98 and equal to or less than $3.96.]</p>
+    </div>
+    <p>Filtering might seem complex at first. Remember to use pseudocode to write out the task. Mind your syntax. Always check operators and quotation marks around the text data. Often, errors occur due to missing conditions or incorrect use of operators. The ability to efficiently filter data from databases is essential for data manipulation and allows you to extract valuable insights. Keep practicing using comparison and logical operators to deepen your understanding and make filtering second nature.</p>
+
+    <p>[END SCRIPT]</p>
+</body>
+
+</html>

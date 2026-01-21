@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screencast Module 4, Lesson 2: Updating and Removing Views</title>
+</head>
+
+<body>
+    <h1>Screencast Module 4, Lesson 2: Updating and Removing Views</h1>
+
+    <p>[BEGIN SCRIPT]</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: VS Code is open and connected to the Chinook database.]</p>
+    </div>
+    <p>You have learned how powerful views can be, but they aren't always perfect the first time you write them. As your database grows or your reporting needs change, you might need to update a view to reflect the new logic, or remove it if it's no longer relevant. In this video, we'll examine a real scenario in which we need to refine an existing view to better match our goals and then remove it when it's no longer needed. Let's begin.</p>
+
+    <p>Recall that we created the following view, view underscore artist total sales.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve the highest-grossing artists.
+CREATE VIEW View_ArtistTotalSales AS
+SELECT ar.Name AS ArtistName,
+    SUM(il.UnitPrice * il.Quantity) AS TotalArtistSales
+FROM Artist ar
+JOIN Album al ON ar.ArtistId = al.ArtistId
+JOIN Track t ON al.AlbumId = t.AlbumId
+JOIN InvoiceLine il ON t.TrackId = il.TrackId
+GROUP BY ar.Name;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>Then, we filtered the view to get the highest grossing artist over $25, and then grouped the data by total sales to show the top selling artists in descending order.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve the highest-grossing artists who grossed over $25
+-- Sort the results by the artist's name in descending order.
+SELECT * FROM View_ArtistTotalSales
+WHERE TotalArtistSales > 25
+ORDER BY TotalArtistSales DESC;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>After running the query, did you notice in the results that the 5th and 6th rows are not musical artists?</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows the highest grossing artists in descending order.]</p>
+    </div>
+    <p>The 5th row is a TV show, Lost, and the 6th row is a TV show, The Office. Let's clean up this view by filtering out all non-musical and entertainment genres. To do this, we'll modify the view.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Alter the View_ArtistTotalSales view to remove non-musical and entertainment genres.
+ALTER VIEW View_ArtistTotalSales AS
+SELECT ar.Name AS ArtistName,
+    SUM(il.UnitPrice * il.Quantity) AS TotalArtistSales
+FROM Artist ar
+JOIN Album al ON ar.ArtistId = al.ArtistId
+JOIN Track t ON al.AlbumId = t.AlbumId
+JOIN Genre g ON t.GenreId = g.GenreId
+JOIN InvoiceLine il ON t.TrackId = il.TrackId
+WHERE g.Name NOT IN ('TV Shows', 'Drama', 'Sci Fi & Fantasy', 'Comedy', 'Horror', 'Science Fiction')
+GROUP BY ar.Name;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>In the original view, we deleted the create view command and replaced it with the alter view command on line 2. Next, we edited the query to filter out all non-musical and entertainment genres. We did this by adding another join clause on line 8. Here, we join the genre table with the track table on the genre ID. To exclude non-musical and entertainment genres, we added a where clause. In the where clause, we selected the name column from the genre table as g.name. Then, we used the not-in operator followed by a list in parentheses that contains all non-musical and entertainment genres as they appear in the database. TV shows, drama, sci-fi and fantasy, comedy, horror, and science fiction. Finally, we grouped the results by the artist's name. To alter the view, we run the query.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows confirmation that commands were completed successfully.]</p>
+    </div>
+    <p>After we get confirmation that our query was successful, we can query the view to get all the data to ensure that our query was correct. As we've done before, we type select star from view underscore artist total sales semicolon and run the query.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+SELECT * FROM View_ArtistTotalSales;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>Now that we have the altered view, we can filter it for artists grossing more than $25 and sort the total artist sales to show the top-selling artists in descending order. Now that we have altered the view, we can filter it for artists grossing more than $25 and sort the total artist sales to show the top-selling artists in descending order.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve the highest-grossing artists who grossed over $25
+-- Sort the results by the artist's name in descending order.
+SELECT * FROM View_ArtistTotalSales
+WHERE TotalArtistSales > 25
+ORDER BY TotalArtistSales DESC;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>After running the query, the results show the highest-grossing musical artists in descending order.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows the highest grossing artists in descending order.]</p>
+    </div>
+    <p>If a view is no longer needed, it is best practice to delete it. This avoids having unnecessary views and keeps your database clean. To delete a view, we use the drop view command on the view name. Here we type drop view view underscore artist total sales semicolon.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+DROP VIEW View_ArtistTotalSales;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>After we run the query, we get a confirmation that the view has been dropped.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows confirmation that commands were completed successfully.]</p>
+    </div>
+    <p>If you try to query the view, you will get an error.</p>
+
+    <div>
+        <p>[BEGIN VISUAL DESCRIPTION]
+        Results window in VS Code shows an error message specifying the following:
+        Msg 208, Level 16, State 1, Line 1
+        Invalid object name ‘View_ArtistTotalSales’.
+        [END VISUAL DESCRIPTION]</p>
+    </div>
+
+    <p>You can also drop the view by clicking on the view in the views folder and selecting script as drop.</p>
+
+    <div>
+        <p>[ACTION: Click the down arrow next to ‘Chinook Database’ in the Connections window.Then click the down arrow next to ‘Views’ under the Chinook database in the Connections window. Finally, click on the view you want to drop and select ‘Script as Drop’.]</p>
+    </div>
+    <p>This will create a SQL script in the editor that we can use to drop the view.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+DROP VIEW [dbo].[View_ArtistTotalSales]
+GO
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>The script is drop view command followed by open bracket DBO close bracket dot open bracket view underscore artist total sales close bracket followed by the go command. This script is written in T-SQL for SQL Server. The DBO refers to the schema and how SQL Server organizes objects like tables and views. The go command tells SQL Server to execute the statement immediately. After we run this query, we get a confirmation that our view has been dropped.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows confirmation that commands were completed successfully.]</p>
+    </div>
+    <p>In this video, you learned how to modify an existing view to better fit evolving business and reporting needs and how to remove a view when it's no longer relevant. Views are powerful tools, but like any part of your database, they should be maintained with clarity and purpose. By keeping your views up to date and removing those that are no longer useful, you ensure that your database remains clean, efficient, and aligned with your goals. Now it's your turn to practice altering and dropping views and seeing how much cleaner and more efficient your queries become.</p>
+
+    <p>[END SCRIPT]</p>
+</body>
+
+</html>

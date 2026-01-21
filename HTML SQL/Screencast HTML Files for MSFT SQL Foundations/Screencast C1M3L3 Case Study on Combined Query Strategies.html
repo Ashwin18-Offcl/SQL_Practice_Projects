@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screencast Module 3, Lesson 3: Case Study on Combined Query Strategies</title>
+</head>
+
+<body>
+    <h1>Screencast Module 3, Lesson 3: Case Study on Combined Query Strategies</h1>
+
+    <p>[BEGIN SCRIPT]</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: VS Code is open and connected to the Chinook database.]</p>
+    </div>
+    <p>In this video, we're diving into a real-world case study that combines everything we've learned so far, SQL transformations, filtering, joins, and aliases. By combining these techniques, you'll learn to write queries that are not only powerful, but also clear, efficient, and easy to maintain.</p>
+
+    <p>Your task is to create a report showing the highest-grossing artist. Using the Chinook database, we'll build this step-by-step, applying all the skills we've developed to write a complex, meaningful query. Let's begin.</p>
+
+    <p>First, we'll write a query that retrieves the total sales for each artist.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve the highest-grossing artists.
+SELECT ar.Name AS ArtistName, 
+    SUM(il.UnitPrice * il.Quantity) AS TotalArtistSales
+FROM Artist ar
+JOIN Album al ON ar.ArtistId = al.ArtistId
+JOIN Track t ON al.AlbumId = t.AlbumId
+JOIN InvoiceLine il ON t.TrackId = il.TrackId
+GROUP BY ar.Name;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>In this query, we select the columns of interest, the artist's name, and calculated artist sales by summing the product of unit price and quantity from the invoice line table, giving this the alias total artist sales. Then, we join the album and artist tables on the artist ID, and join the track and album tables on the album ID. In our final join, we join the invoice line and track tables on the track ID. And finally, we group the results by artist name. After we run this query, we get the total sales for each artist.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows several rows of data with columns artist names and total artist sales.]</p>
+    </div>
+    <p>Next, we need to refine our data to highlight only the highest-grossing artists. We're going to select those only having over $25 of total gross. To do this, we'll add a having clause at the end of our query, which will be used to filter artists with total sales exceeding $25.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve the highest-grossing artists.
+SELECT ar.Name AS ArtistName, 
+    SUM(il.UnitPrice * il.Quantity) AS TotalArtistSales
+FROM Artist ar
+JOIN Album al ON ar.ArtistId = al.ArtistId
+JOIN Track t ON al.AlbumId = t.AlbumId
+JOIN InvoiceLine il ON t.TrackId = il.TrackId
+GROUP BY ar.Name
+HAVING SUM(ii.UnitPrice * ii.Quantity) > 25;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>We use the having clause because we want to filter the results based on the transformation. There are two points I'd like to make here. One, transformations or aggregation functions are computed only after the GROUP BY clause. Second, we can't use a WHERE clause. Instead, we have to use the HAVING clause because a WHERE clause cannot reference aggregate functions. They only filter rows before the aggregation. When we rerun our query, our filter results show only artists selling more than $25.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows several rows of data showing artists selling more than $25.]</p>
+    </div>
+    <p>The final step is to sort these results in descending order to show the top-selling artists. In the ORDER BY clause, we use the Total Artists Sales column in descending order.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve the highest-grossing artists.
+SELECT ar.Name AS ArtistName, 
+    SUM(il.UnitPrice * il.Quantity) AS TotalArtistSales
+FROM Artist ar
+JOIN Album al ON ar.ArtistId = al.ArtistId
+JOIN Track t ON al.AlbumId = t.AlbumId
+JOIN InvoiceLine il ON t.TrackId = il.TrackId
+GROUP BY ar.Name
+HAVING SUM(ii.UnitPrice * ii.Quantity) > 25
+ORDER BY TotalArtistSales DESC;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>When we rerun the query, the results show the highest-grossing artists in descending order.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows several rows of data showing artists selling more than $25 ordered by total artist sales in descending order.]</p>
+    </div>
+    <p>In this video, we've shown how combining transformations, filtering, joins, and aliases can optimize data retrieval while keeping your queries clear and readable. Remember, well-written queries lead to better performance and sharper insights. Keep practicing these techniques to turn complex data into simple, meaningful, and actionable results.</p>
+
+    <p>[END SCRIPT]</p>
+</body>
+
+</html>

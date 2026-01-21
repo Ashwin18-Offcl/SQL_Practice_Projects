@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screencast Module 2, Lesson 4: Sorting Demo in SQL</title>
+</head>
+<body>
+    <h1>Screencast Module 2, Lesson 4: Sorting Demo in SQL</h1>
+
+    <p>[BEGIN SCRIPT]</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Coursera lab environment is open in Docker window showing different applications.]</p>
+    </div>
+    <p>In this video demonstration, we'll be sorting our data using the ORDER BY clause. Being able to sort your results is more than just making data look nice. It's a powerful way to restructure your output so patterns, trends, and insights become easier to spot. Whether generating reports, preparing dashboards, or just trying to make sense of a large dataset, sorting is a key step in making your data work for you. The ORDER BY clause helps us arrange data alphabetically or numerically by author, title, genre, or any other relevant attribute. Let's dive in to see how the ORDER BY clause works.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: VS Code is open and connected to the Chinook database.]</p>
+    </div>
+    <p>If you'd like to follow along, make sure you have VSCode open and are connected to the Chinook database using SQL Server. First, let's create a simple ORDER BY query by listing all the artists alphabetically from A to Z in the artists table. Here's how you would write that query.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- List all artist in ascending order.
+SELECT Name
+FROM Artist
+ORDER BY Name ASC;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>In the ORDER BY clause, the sorting key is the name column, and we use the A-S-C keyword to sort the data in ascending order. When we run this query, the artist names are sorted alphabetically from A to Z.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows several rows of data with artist names sorted alphabetically.]</p>
+    </div>
+    <p>If you want to sort the artists from Z to A, you would use the D-E-S-C command for descending.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- List all artist in descending order.
+SELECT Name
+FROM Artist
+ORDER BY Name DESC;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>After you run this query, the order of the artist names is sorted from Z to A in descending order.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows several rows of data with artist names sorted alphabetically in reverse order.]</p>
+    </div>
+    <p>Now, let's use the ORDER BY clause to sort data for two columns. Suppose you are asked to sort the song tracks in ascending order by album ID and track name. Here's how you would write the query.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve and sort the song tracks in ascending order by AlbumID and track name.
+SELECT AlbumID, Name
+FROM Track
+ORDER BY AlbumID ASC, Name ASC;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>This query orders the results by album ID in ascending order, ensuring that all tracks belonging to the same album ID are grouped together. Then, within each album ID group, the track names are sorted in ascending order. When we run this query, the album ID is sorted from 1 to 347, and all the tracks associated with each album ID are sorted alphabetically.</p>
+
+    <p>When sorting data, it's essential to verify the columns and sorting keys in your queries to ensure efficient data retrieval. Sorting can be resource intensive, especially with large datasets, and may impact SQL Server performance if not used carefully.</p>
+
+    <p>Finally, let's look at a more complex example to illustrate how powerful using ORDER BY can be. Imagine you're managing a playlist system and want to list playlists based on the number of songs they contain. The playlist should be sorted by the number of tracks in descending order so that the most song-filled playlists appear first. If two playlists have the same number of songs, you can add a secondary sort by name, but for now, let's just focus on sorting by track count.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve the name of each playlist and the number of tracks in each playlist.
+-- And, sort the results in descending order by the number of tracks.
+SELECT Playlist.Name AS PlaylistName, COUNT(PlaylistTrack.TrackId) AS TrackCount
+FROM PlaylistTrack
+JOIN Playlist ON PlaylistTrack.PlaylistId = Playlist.PlaylistId
+GROUP BY Playlist.Name
+ORDER BY TrackCount DESC;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>In this query, we join the playlist track table with the playlist table to access playlist names. We use the aggregate function COUNT on the track ID to determine the number of tracks each playlist has, and we label that result as track count. Finally, we group by playlist name and sort the results in descending order of track count. In the next module, you'll dive deeper into aggregate functions like COUNT and MAX, and learn how to use the AS keyword to create aliases. Practice writing more queries like this one. When we run this query, we see the number of tracks in each playlist with the playlist sorted by track count in descending order. Queries like this illustrate the depth you can reach with the ORDER BY clause combined with other SQL clauses in real-world scenarios. In this video, we explored using the ORDER BY clause to sort data on single and multiple columns. Continue experimenting using the ORDER BY clause to find the best sorting analysis for your results.</p>
+
+    <p>[END SCRIPT]</p>
+</body>
+</html>

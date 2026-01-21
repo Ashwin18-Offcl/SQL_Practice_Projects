@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screencast Module 3, Lesson 1: Demo on Using SQL Functions for Transformations</title>
+</head>
+
+<body>
+    <h1>Screencast Module 3, Lesson 1: Demo on Using SQL Functions for Transformations</h1>
+
+    <p>[BEGIN SCRIPT]</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Coursera lab environment is open in Docker window showing different applications.]</p>
+    </div>
+    <p>In this video demonstration, we'll explore SQL aggregation functions that transform data into more meaningful information. Let's begin performing transformations using the tables in the Chinook database. If you'd like to follow along, ensure you have VS Code open and are connected to the Chinook database using SQL Server.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: VS Code is open and connected to the Chinook database.]</p>
+    </div>
+    <p>First, we'll start with functions that modify text data. These types of functions are called string functions. Consider a situation where you're organizing customer data and want to capitalize the first and last names to make them stand out in a report. Here's a query that will do that.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Convert the first and last names to uppercase.
+SELECT UPPER(FirstName), UPPER(LastName) 
+FROM Customer;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>We use the upper function and desired column in parentheses. When we run this query, notice how every customer's first and last name is presented in uppercase. This is a simple yet powerful transformation for uniform presentation.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows several rows of data with first and last names presented in upper case text.]</p>
+    </div>
+    <p>Next, we'll perform transformations using mathematical functions. Suppose you want to round the invoice ID total to two decimal places and order them from highest to lowest for easier readability. This is how it can be done.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Round each total to two decimal places.
+-- And, order the totals in descending order.
+SELECT InvoiceId, ROUND(Total, 2)
+FROM Invoice
+ORDER BY ROUND(Total, 2) DESC;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>In the round function, we add the column on which we want to form the aggregation, the total column, and then add a number to represent the number of decimal places we want to display the results. In our query, we'll round the data in the total column to two decimal places. Executing this query rounds each invoice total and sorts the results from highest to lowest, transforming the raw data into an easy-to-read format.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows several rows of data with Invoice ID numbers and corresponding invoice totals rounded to two decimal places and presented in descending order.]</p>
+    </div>
+    <p>What if you wanted to find the total sales per customer ID rounded to two decimal places?</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Sum the total column and round the sum to two decimal places, and group the results by customer ID.
+SELECT CustomerId, ROUND(SUM(Total), 2)
+FROM Invoice
+GROUP BY CustomerId;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>This query will call for adding all the values in the total column and rounding the results to two decimal places. This is how you can use two aggregation functions on one column. For this transformation, we'll sum all the values in the total column then round the results to two decimal places.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows several rows of data with Customer ID numbers and corresponding invoice totals rounded to two decimal places.]</p>
+    </div>
+    <p>We can also use functions to format dates. This can be helpful in performing timeline analysis. For instance, maybe you only want the year from each invoice date for a yearly sales report. This is how that can be accomplished using the format function.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Get the four-digit year of the InvoiceDate for all Invoice IDs.
+SELECT InvoiceID, FORMAT(InvoiceDate,'yyyy')
+FROM Invoice;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>The format function takes two inputs or arguments, the column and the format you want the date to be in. Inside the format function, we provide the column to format, invoice date, and the format we want the output to be. We only want the four-digit year, so we use four lowercase y's, which are enclosed in single quotes. After executing this query, the right column shows a four-digit year for each invoice ID.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows several rows of data with invoice date presented as a 4-digit year.]</p>
+    </div>
+    <p>Now picture a scenario where you're asked to analyze track links in minutes for a report. For this analysis, you can use the average function in a query like this.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Calculate the average track time in minutes.
+SELECT AVG(Milliseconds)/60000
+FROM Track;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>This query will perform the average aggregation on the milliseconds column in the track table. Then we divide that average by 60,000, since there are 60,000 milliseconds in a minute. The results show the average of all the tracks in minutes, offering a manager useful insight into average listening times.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows one row of data indicating average track length is 6 minutes.]</p>
+    </div>
+    <p>When using aggregation functions to perform transformations, be mindful of which functions you use on column data types. Equally important, always verify transformed data against the raw source for consistency. Transforming data with SQL functions equips you with the ability to polish data into insightful and compelling reports. It's your turn to practice using aggregation functions, experimenting with combining multiple functions for deeper, richer data analysis.</p>
+
+    <p>[END SCRIPT]</p>
+</body>
+
+</html>

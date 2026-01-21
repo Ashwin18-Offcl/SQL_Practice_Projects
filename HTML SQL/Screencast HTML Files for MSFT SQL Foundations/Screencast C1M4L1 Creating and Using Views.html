@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screencast Module 4, Lesson 1: Creating and Using Views</title>
+</head>
+
+<body>
+    <h1>Screencast Module 4, Lesson 1: Creating and Using Views</h1>
+
+    <p>[BEGIN SCRIPT]</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: VS Code is open and connected to the Chinook database.]</p>
+    </div>
+    <p>Writing complex queries repeatedly can be time-consuming and error-prone, especially when you're working with multiple joins, filters, or transformations, or all of the above. That's where SQL Views can be helpful. Views act like custom windows into your data, letting you focus on only what matters without modifying the original tables. They allow you to save frequently used queries and reuse them as if they were regular tables in a database. In this video, we'll walk through how to create and use Views in the Chinook database to simplify your queries and make your results easier to read and manage. Let's begin.</p>
+
+    <p>Do you recall this complex query we used to get the highest grossing artist?</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve the highest-grossing artists.
+SELECT ar.Name AS ArtistName,
+    SUM(il.UnitPrice * il.Quantity) AS TotalArtistSales
+FROM Artist ar
+JOIN Album al ON ar.ArtistId = al.ArtistId
+JOIN Track t ON al.AlbumId = t.AlbumId
+JOIN InvoiceLine il ON t.TrackId = il.TrackId
+GROUP BY ar.Name;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>Let's create a View with this query.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+-- Retrieve the highest-grossing artists.
+CREATE VIEW View_ArtistTotalSales AS
+SELECT ar.Name AS ArtistName,
+    SUM(il.UnitPrice * il.Quantity) AS TotalArtistSales
+FROM Artist ar
+JOIN Album al ON ar.ArtistId = al.ArtistId
+JOIN Track t ON al.AlbumId = t.AlbumId
+JOIN InvoiceLine il ON t.TrackId = il.TrackId
+GROUP BY ar.Name;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>To create a View, above the SELECT statement, we add CREATE VIEW. Then, we add the name we want to give the View, in this case, view underscore artist total sales followed by the AS keyword. The name we give the View acts as an alias because we are using the AS keyword for the query to get the highest grossing artist. It's a best practice to use a meaningful name for your View so it's clearly identified.</p>
+    <p>When we run the query, we get a confirmation that the View was created.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows confirmation that commands were completed successfully.]</p>
+    </div>
+    <p>But where are the results? Well, after the creation of the View, it is stored in the Views folder of our database. To see the View, open the Chinook database.</p>
+
+    <div>
+        <p>[ACTION: Click the down arrow next to ‘Chinook Database’ in the Connections window.]</p>
+    </div>
+    <p>Then, open the Views folder.</p>
+
+    <div>
+        <p>[ACTION: Click the down arrow next to ‘Views’ under the Chinook database in the Connections window.]</p>
+    </div>
+    <p>Refresh the folder name and you'll see the view artist total sales.</p>
+
+    <div>
+        <p>[ACTION: Click the refresh icon next to ‘Views’ under the Chinook database in the Connections window.]</p>
+    </div>
+    <p>Now that we have a View, we can query the View like we would a table in the database. To see all the data in the View, we use SELECT star from view underscore artist total sales followed by a semicolon.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+SELECT * FROM View_ArtistTotalSales;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>When we run the query, the results show the data from the View, highlighting the power and convenience of reusing complex query logic without rewriting it.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows all records in the ArtistTotalSales view.]</p>
+    </div>
+    <p>We can also use other SQL clauses and functions on an existing View. For instance, we can use joins between a View and other tables or views, group by clauses, aggregate functions like sum, count, and others, where conditions, having clauses, distinct queries, and order by queries. Do you recall that we filtered the total artist sales over $25 using the having clause? Let's apply that filter to our View.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+SELECT * FROM View_ArtistTotalSales
+HAVING SUM(il.UnitPrice* il.Quantity) > 25;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>Under the SELECT statement, we add having and sum the product of unit price and quantity from the invoice line table that is greater than $25. When we run this query, we get an error.</p>
+
+    <div>
+        <p>[BEGIN VISUAL DESCRIPTION]</p>
+        <p>Results window in VS Code shows an error message specifying the following:
+        Msg 4104, Level 16, State 1, Line 2
+        The multi-part identifier “il.UnitPrice” could not be bound.
+        Msg 4104, Level 16, State 1, Line 2
+        The multi-part identifier “il.Quantity” could not be bound.</p>
+        <p>[END VISUAL DESCRIPTION]</p>
+    </div>
+    <p>This error occurs because we don't have access to the original aggregation, the sum of the product of the unit price and quantity from the invoice line table. To fix this, we have to use the WHERE clause on the total artist sales column since that data is already aggregated in the View and given the temporary name total artist sales.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+SELECT * FROM View_ArtistTotalSales
+WHERE TotalArtistSales > 25;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>Now when we run the query, we get all the highest grossing artists over $25. Finally, let's group the data by total sales to show the top selling artists.</p>
+
+    <div>
+        <p>[BEGIN CODE CELL]</p>
+        <pre>
+SELECT * FROM View_ArtistTotalSales
+WHERE TotalArtistSales > 25
+ORDER BY TotalArtistSales DESC;
+        </pre>
+        <p>[END CODE CELL]</p>
+    </div>
+    <p>In our query, we add the ORDER BY clause on the total artist sales column in descending order. When we run the query, we get the highest grossing artists in descending order.</p>
+
+    <div>
+        <p>[VISUAL DESCRIPTION: Results window in VS Code shows the highest grossing artists in descending order.]</p>
+    </div>
+    <p>We have just demonstrated how to store a query as a View and query that View without having to rewrite the original code. To wrap up, remember that Views are powerful tools for consistently presenting data. They act like reusable query templates as I just demonstrated. Always test and validate your query logic before turning it into a View, as catching issues early can save you time and frustration later. Use clear, descriptive names for your Views to make their purpose obvious and improve collaboration. By incorporating Views into your workflow, you'll enhance how you manage, present, and secure your data. Keep practicing with Views to uncover deeper insights hidden in your datasets.</p>
+
+    <p>[END SCRIPT]</p>
+</body>
+
+</html>

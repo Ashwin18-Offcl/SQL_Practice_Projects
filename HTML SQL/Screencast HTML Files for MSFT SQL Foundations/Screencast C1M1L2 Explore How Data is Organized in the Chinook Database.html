@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screencast Video Script for Screen Reader</title>
+</head>
+<body>
+    <h1>Screencast Module 1, Lesson 2: Explore How Data is Organized in the Chinook Database</h1>
+    
+    <p>[BEGIN SCRIPT]</p>
+
+    <p>Today, we'll look at a visual representation of the Chinook database to help you understand the database's structure and how its tables are interconnected. Databases consist of multiple tables, each containing data organized into rows and columns representing entities and their attributes. We'll use the Chinook database frequently throughout this course, so let's take some time to familiarize ourselves with its structure and components.</p>
+    
+    <p>The fundamental components of database tables are columns, records or rows, data types, primary keys, foreign keys, and constraints. The columns define the attributes or fields of the data. The records contain individual entries or instances of the data. Data types define the data stored in each column, for example, integer, VARCHAR, or date. The primary key uniquely identifies each row in a table. The foreign keys establish relationships between tables by referencing primary keys in other tables. Constraints are rules applied to columns or tables to enforce data integrity. Each element is crucial in organizing and managing data within a database. Let's look at the components of a table using the customer table of the Chinook database.</p>
+    
+    <div>[BEGIN VISUAL DESCRIPTION]</div>
+    <p>Components of the customer table of the Chinook database are listed, including the columns which make up the table and the data types for each column. The columns include Customer ID with I-N-T for integer data type, First Name with VARCHAR 40 data type, Last Name with VARCHAR 20 data type, Company with VARCHAR 80 data type, Address with VARCHAR 70 data type, City with VARCHAR 40 data type, State with VARCHAR 40 data type, Country with VARCHAR 40 data type, Postal Code with VARCHAR 10 data type, Phone with VARCHAR 24 data type, Fax with VARCHAR 24 data type, Email with VARCHAR 60 data type. A key icon is next to the column Customer ID.</p>
+    <div>[END VISUAL DESCRIPTION]</div>
+    
+    <p>The fields on the left-hand side make up a column. A row or record is an individual entry of data that holds values for each column. Each column has a data type, which defines the kind of data it can store. The primary key uniquely identifies each row in a table. The key icon indicates a primary key.</p>
+    
+    <div>[BEGIN VISUAL DESCRIPTION]</div>
+    <p>An entity relationship diagram of the Chinook database, which shows each table in the database, along with their columns, data types, primary keys, and foreign keys.</p>
+    <div>[END VISUAL DESCRIPTION]</div>
+    
+    <p>The Chinook database is a sample database created to help you learn about databases and SQL. Think of it as a digital music store. It contains data about albums, artists, tracks, invoices, employees, and customers, which makes it ideal for learning and practicing SQL because it includes realistic and relatable data. This image shows the Entity Relationship Diagram, or ERD, of the Chinook database. An ERD is essentially for visualizing how tables within a database are connected. Let's look at the tables and the information they store.</p>
+    
+    <div>[BEGIN VISUAL DESCRIPTION]</div>
+    <p>Components of the employee and customer tables of the Chinook database are listed, including the columns which make up the table and the data types for each column. The employee table includes the following columns: Employee ID (INT), Last Name (VARCHAR(20)), First Name (VARCHAR(20)), Title (VARCHAR(30)), Reports To (INT), Birth Date (DATE), Hire Date (DATE), Address (VARCHAR(70)), City (VARCHAR(40)), State (VARCHAR(40)), Country (VARCHAR(40)), Postal Code (VARCHAR(10)), Phone (VARCHAR(24)), Fax (VARCHAR(24)), Email (VARCHAR(60)).</p>
+    <div>[END VISUAL DESCRIPTION]</div>
+    
+    <p>The employee table stores employee data, including IDs, last names, and first names. The customer table contains customer information, such as customer ID, first and last names, and contact details.</p>
+    
+    <div>[BEGIN VISUAL DESCRIPTION]</div>
+    <p>Components of the invoices and invoice line tables of the Chinook database are listed, including the columns which make up the table and the data types for each column. The invoice table includes columns: Invoice ID (INT, primary key), Customer ID (INT), Invoice Date (DATE), Billing Address (VARCHAR 70), Billing City (VARCHAR 40), Billing State (VARCHAR 40), Billing Country (VARCHAR 40), Billing Postal Code (VARCHAR 10), Total (DECIMAL 10,2). The invoice line table includes columns: Invoice Line ID (key, INT), Invoice ID (INT), Track ID (INT), Unit Price (DECIMAL(10,2)), and Quantity (INT).</p>
+    <div>[END VISUAL DESCRIPTION]</div>
+    
+    <p>The invoices table contains general invoice data. The invoice line table stores detailed line items within each invoice.</p>
+    
+    <div>[BEGIN VISUAL DESCRIPTION]</div>
+    <p>Components of the artist, album, and track tables of the Chinook database are listed, including the columns which make up the table and the data types for each column. The artist table includes columns: Artist ID (key, INT) and Name (VARCHAR 120). The album table includes columns: Album ID (key, INT), Title (VARCHAR 160), Artist ID (INT). The track table includes columns: TrackId (INT), Name (VARCHAR(200)), AlbumId (INT), MediaTypeId (INT), GenreId (INT), Composer (VARCHAR(220)), Milliseconds (INT), Bytes (INT), and UnitPrice (DECIMAL(10,2)).</p>
+    <div>[END VISUAL DESCRIPTION]</div>
+    
+    <p>The artist table stores information about artists, including IDs and names. The album table contains data about music albums. Each album is associated with one artist, although each artist might have multiple albums. The track table holds detailed data on individual songs. Each track links to an album.</p>
+    
+    <div>[BEGIN VISUAL DESCRIPTION]</div>
+    <p>Components of the media type, genre, playlist, and playlist track tables of the Chinook database are listed, including the columns which make up the table and the data types for each column. The media type table includes columns: Media Type ID (key, INT) and Name (VARCHAR 120). The genre table includes columns: Genre ID (key, INT) and Name (VARCHAR 120). The playlist table includes columns: Playlist ID (key, INT) and Name (VARCHAR 120). The playlist track table includes columns: Playlist ID (INT) and Track ID (INT).</p>
+    <div>[END VISUAL DESCRIPTION]</div>
+    
+    <p>The media type table catalogs different media types, such as MPEG audio and AAC audio files like MP3 and MP4. The genre table stores music genres like rock, jazz, and R&B. The playlist table stores data about playlists. The playlist track table reflects many-to-many relationships between playlists and tracks, showcasing that one track can belong to multiple playlists, and one playlist can contain multiple tracks. Now, let's examine how these tables are interconnected.</p>
+    
+    <div>[BEGIN VISUAL DESCRIPTION]</div>
+    <p>Components of the employee table, with the column called “Reports to” connected with a line to the column called “Employee ID”.</p>
+    <div>[END VISUAL DESCRIPTION]</div>
+    
+    <p>In the employee table, the Reports To field shows the reporting structure, reflecting which employee reports to whom within the organization by their ID.</p>
+    
+    <div>[BEGIN VISUAL DESCRIPTION]</div>
+    <p>Components of the invoice and customer tables, with the invoice table column called “Customer ID” connected with a line to the customer table column called “Customer ID”.</p>
+    <div>[END VISUAL DESCRIPTION]</div>
+    
+    <p>The invoice table is linked to the customer table via the customer ID. The customer ID in the invoice table is a foreign key. This connection means that each invoice corresponds to a specific customer.</p>
+    
+    <div>[BEGIN VISUAL DESCRIPTION]</div>
+    <p>Components of the invoice line and invoice tables, with the invoice line table column called “Invoice ID” connected with a line to the invoice table column called “Invoice ID”.</p>
+    <div>[END VISUAL DESCRIPTION]</div>
+    
+    <p>The relationship between the invoice table and the invoice line table indicates which products or services are included in each invoice. The invoice ID in the invoice line table is a foreign key.</p>
+    
+    <div>[BEGIN VISUAL DESCRIPTION]</div>
+    <p>Components of the album and artist tables, with the album table column called “Artist ID” connected with a line to the artist table column called “Artist ID”.</p>
+    <div>[END VISUAL DESCRIPTION]</div>
+    
+    <p>The album table links to the artist table through the artist ID, showing which artists produced each album. The artist ID in the album table is a foreign key.</p>
+    
+    <div>[BEGIN VISUAL DESCRIPTION]</div>
+    <p>Components of the track and album table, with the track table column called “Album ID” connected with a line to the album table column called “Album ID.” Components of the playlist track and track tables, with the playlist track column called “Track ID” connected with a line to the track table column called “Track ID.” Components of the playlist and playlist track tables, with the playlist column called “Playlist ID” connected with a line to the playlist track table column called “Playlist ID.”</p>
+    <div>[END VISUAL DESCRIPTION]</div>
+    
+    <p>The track table connects to the album table. The track table also interacts with the playlist table through the playlist track table, demonstrating the many-to-many relationship. Can you identify the foreign keys in the track and playlist track tables?</p>
+    
+    <div>[BEGIN VISUAL DESCRIPTION]</div>
+    <p>An entity relationship diagram of the Chinook database, which shows each table in the database, each table’s components, and the relationships between each table through foreign and primary keys.</p>
+    <div>[END VISUAL DESCRIPTION]</div>
+    
+    <p>Understanding the Chinook database structure through the ERD is crucial before we start working with actual data. This map of table relationships provides a clear roadmap for how data is organized and interconnected. Remember, each table and its relationships contribute to the database, enabling efficient querying and data management. Now it's your turn to investigate the Chinook database using VS Code in your course lab.</p>
+    
+    <div>[BEGIN VISUAL DESCRIPTION]</div>
+    <p>Docker window showing a variety of icons.</p>
+    <div>[END VISUAL DESCRIPTION]</div>
+    
+    <p>After you've launched your lab, double-click on VS Code.</p>
+    
+    <div>[BEGIN VISUAL DESCRIPTION]</div>
+    <p>VS Code open inside Docker window.</p>
+    <div>[END VISUAL DESCRIPTION]</div>
+    
+    <p>Then on the left-hand navigation bar, click on the SQL Server icon to launch SQL Server. Wait for the Connections window to show the Chinook database. Click the down arrow on the database to open the contents.</p>
+    
+    <div>[BEGIN VISUAL DESCRIPTION]</div>
+    <p>In the connections window, the Chinook database is listed along with its contents.</p>
+    <div>[END VISUAL DESCRIPTION]</div>
+    
+    <p>In the database, you'll notice a variety of folders. There's the Tables folder, the Views folder, and a variety of other folders. To open the Tables folder, click the down arrow.</p>
+    
+    <div>[BEGIN VISUAL DESCRIPTION]</div>
+    <p>Under the Chinook database, the tables folder is expanded showing all of the tables in alphabetical order.</p>
+    <div>[END VISUAL DESCRIPTION]</div>
+    
+    <p>In the Tables folder, you'll see all the tables, from the album table to the track table. To open and view the structure of a table, hover over the table name. Then hover over the grid-like icon to the right of the table name that says Edit Table. Click on the icon. This will open up Table Designer. Wait for the Table Designer to load.</p>
+    
+    <div>[BEGIN VISUAL DESCRIPTION]</div>
+    <p>Table designer for the Album table is open with fields including table name, schema, columns, primary key, indexes, foreign keys, check constraints, and advanced options. The column name window is open.</p>
+    <div>[END VISUAL DESCRIPTION]</div>
+    
+    <p>In the top portion of the window, you'll see the column name, the data type, and which column is the primary key, as indicated by the checkmark. You can also view the primary key and foreign keys on the respective tabs.</p>
+    
+    <div>[BEGIN VISUAL DESCRIPTION]</div>
+    <p>Primary key tab in the table designer is open.</p>
+    <div>[END VISUAL DESCRIPTION]</div>
+    
+    <p>Clicking the Primary Key tab, we can see that the primary key is the Album ID.</p>
+    
+    <div>[BEGIN VISUAL DESCRIPTION]</div>
+    <p>Foreign key tab in the table designer is open.</p>
+    <div>[END VISUAL DESCRIPTION]</div>
+    
+    <p>In the Foreign Key tab, we can see the foreign key is the Artist ID. Now it's your turn to investigate the Chinook database and its tables.</p>
+    
+    <p>[END SCRIPT]</p>
+</body>
+</html>
