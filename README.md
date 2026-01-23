@@ -4,7 +4,7 @@
 <!-- ========================================================= -->
 
 <p align="center">
-  <img src="https://github.com/Ashwin18-Offcl/SQL_Advance_Projects/blob/main/Thumbnail.jpeg"
+  <img src="https://github.com/Ashwin18-Offcl/SQL_Practice_Projects/blob/main/Thumbnail.jpeg"
        width="900"
        alt="SQL Advanced Projects Banner"/>
 </p>
